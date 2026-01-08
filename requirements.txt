@@ -1,0 +1,27 @@
+# PalmSens SDK และ dependencies ที่จำเป็น
+# สำหรับติดตั้ง PalmSens SDK ต้องโหลดจาก GitHub แยก
+# คำสั่ง: pip install -r requirements.txt
+
+# Python.NET สำหรับใช้งาน .NET libraries ใน Python
+pythonnet>=3.0.3
+
+# Data processing และ visualization
+numpy>=1.24.0
+pandas>=2.0.0
+matplotlib>=3.7.0
+
+# GUI
+# tkinter มากับ Python อยู่แล้ว ไม่ต้องติดตั้งเพิ่ม
+
+# สำหรับบันทึกข้อมูล
+openpyxl>=3.1.0
+
+# Configuration management
+python-dotenv>=1.0.0
+
+# Logging
+coloredlogs>=15.0
+
+# Optional: สำหรับทำ REST API ในอนาคต
+# fastapi>=0.104.0
+# uvicorn>=0.24.0

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- USB Device Filter for PalmSens devices -->
+    <usb-device 
+        vendor-id="1027" 
+        product-id="24577" />
+    <!-- Add more vendor/product IDs as needed -->
+</resources>

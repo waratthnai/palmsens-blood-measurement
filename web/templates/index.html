@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>PalmSens Blood Measurement</title>
+    
+    <!-- PWA Support -->
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PalmSens">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- Chart.js for plotting -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="mobile-app">
+    <!-- App Container -->
+    <div class="app-wrapper">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <h1 class="app-title">🩸 PalmSens</h1>
+            <div class="status-badge" id="statusBadge">
+                <span class="status-dot offline"></span>
+                <span id="statusText">ไม่ได้เชื่อมต่อ</span>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <!-- Page 1: Connection -->
+            <div class="page active" id="page-connection">
+                <div class="page-header">
+                    <h2>🔌 เชื่อมต่ออุปกรณ์</h2>
+                    <p class="page-subtitle">เชื่อมต่อกับเครื่องวัด PalmSens</p>
+                </div>
+
+                <div class="card">
+                    <div class="device-visual">
+                        <div class="device-icon">📡</div>
+                        <p class="device-status" id="connectionStatus">รอการเชื่อมต่อ</p>
+                    </div>
+
+                    <div class="button-stack">
+                        <button class="btn btn-primary btn-large" id="btnConnect" onclick="connectDevice()">
+                            <span class="btn-icon">⚡</span>
+                            เชื่อมต่อเครื่อง
+                        </button>
+                        <button class="btn btn-secondary" id="btnDisconnect" onclick="disconnectDevice()" disabled>
+                            <span class="btn-icon">🔌</span>
+                            ตัดการเชื่อมต่อ
+                        </button>
+                    </div>
+
+                    <div class="device-info-card" id="deviceInfo" style="display: none;">
+                        <div class="info-row">
+                            <span class="info-label">อุปกรณ์:</span>
+                            <span class="info-value" id="deviceName">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">โหมด:</span>
+                            <span class="info-value" id="deviceMode">Mock Mode</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">สถานะ:</span>
+                            <span class="info-value success">พร้อมใช้งาน</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="helper-text">
+                    <p>💡 <strong>คำแนะนำ:</strong> เมื่อเชื่อมต่อสำเร็จ กดปุ่ม "การวัด" ด้านล่างเพื่อเริ่มทำงาน</p>
+                </div>
+            </div>
+
+            <!-- Page 2: Measurement -->
+            <div class="page" id="page-measurement">
+                <div class="page-header">
+                    <h2>🔬 การวัดค่า</h2>
+                    <p class="page-subtitle">เลือกเทคนิคและพารามิเตอร์</p>
+                </div>
+
+                <div class="card">
+                    <div class="form-group">
+                        <label for="technique">⚡ เทคนิคการวัด</label>
+                        <div class="custom-select-wrapper">
+                            <div class="custom-select" id="customTechniqueSelect">
+                                <div class="custom-select-trigger">
+                                    <span class="selected-text">⏱️ Chronoamperometry (CA)</span>
+                                    <span class="arrow">▼</span>
+                                </div>
+                                <div class="custom-options">
+                                    <div class="custom-option selected" data-value="CA">
+                                        <span class="option-icon">⏱️</span>
+                                        <div class="option-content">
+                                            <div class="option-title">Chronoamperometry</div>
+                                            <div class="option-subtitle">วัดกระแสที่แรงดันคงที่</div>
+                                        </div>
+                                    </div>
+                                    <div class="custom-option" data-value="CV">
+                                        <span class="option-icon">🔄</span>
+                                        <div class="option-content">
+                                            <div class="option-title">Cyclic Voltammetry</div>
+                                            <div class="option-subtitle">สแกนแรงดันไปกลับ</div>
+                                        </div>
+                                    </div>
+                                    <div class="custom-option" data-value="LSV">
+                                        <span class="option-icon">📈</span>
+                                        <div class="option-content">
+                                            <div class="option-title">Linear Sweep Voltammetry</div>
+                                            <div class="option-subtitle">สแกนแรงดันทิศทางเดียว</div>
+                                        </div>
+                                    </div>
+                                    <div class="custom-option" data-value="DPV">
+                                        <span class="option-icon">⚡</span>
+                                        <div class="option-content">
+                                            <div class="option-title">Differential Pulse Voltammetry</div>
+                                            <div class="option-subtitle">พัลส์สแบบ Differential</div>
+                                        </div>
+                                    </div>
+                                    <div class="custom-option" data-value="SWV">
+                                        <span class="option-icon">〰️</span>
+                                        <div class="option-content">
+                                            <div class="option-title">Square Wave Voltammetry</div>
+                                            <div class="option-subtitle">คลื่นสี่เหลี่ยม</div>
+                                        </div>
+                                    </div>
+                                    <div class="custom-option" data-value="NPV">
+                                        <span class="option-icon">📊</span>
+                                        <div class="option-content">
+                                            <div class="option-title">Normal Pulse Voltammetry</div>
+                                            <div class="option-subtitle">พัลส์แบบปกติ</div>
+                                        </div>
+                                    </div>
+                                    <div class="custom-option" data-value="ACV">
+                                        <span class="option-icon">~</span>
+                                        <div class="option-content">
+                                            <div class="option-title">AC Voltammetry</div>
+                                            <div class="option-subtitle">ใช้ AC signal</div>
+                                        </div>
+                                    </div>
+                                    <div class="custom-option" data-value="POT">
+                                        <span class="option-icon">🔋</span>
+                                        <div class="option-content">
+                                            <div class="option-title">Potentiometry</div>
+                                            <div class="option-subtitle">วัดแรงดัน</div>
+                                        </div>
+                                    </div>
+                                    <div class="custom-option" data-value="OCP">
+                                        <span class="option-icon">🔓</span>
+                                        <div class="option-content">
+                                            <div class="option-title">Open Circuit Potentiometry</div>
+                                            <div class="option-subtitle">วัดแรงดันวงจรเปิด</div>
+                                        </div>
+                                    </div>
+                                    <div class="custom-option" data-value="FAM">
+                                        <span class="option-icon">⚡</span>
+                                        <div class="option-content">
+                                            <div class="option-title">Fast Amperometry</div>
+                                            <div class="option-subtitle">วัดกระแสเร็ว</div>
+                                        </div>
+                                    </div>
+                                    <div class="custom-option" data-value="EIS">
+                                        <span class="option-icon">📡</span>
+                                        <div class="option-content">
+                                            <div class="option-title">Impedance Spectroscopy</div>
+                                            <div class="option-subtitle">วัด Impedance</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="technique" value="CA">
+                        </div>
+                    </div>
+
+                    <div id="parametersContainer">
+                        <!-- CA Parameters (Default) -->
+                        <div class="form-group">
+                            <label for="potential">แรงดัน (V)</label>
+                            <input type="number" id="potential" class="form-control" value="0.5" step="0.1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="duration">ระยะเวลา (s)</label>
+                            <input type="number" id="duration" class="form-control" value="10" step="1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="interval">ช่วงเวลา (s)</label>
+                            <input type="number" id="interval" class="form-control" value="0.1" step="0.01">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-success btn-large pulse" id="btnStartMeasurement" onclick="startMeasurement()">
+                        <span class="btn-icon">▶️</span>
+                        เริ่มวัดค่า
+                    </button>
+
+                    <div class="loading-overlay" id="loadingIndicator" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>กำลังวัดค่า...</p>
+                    </div>
+                </div>
+
+                <div class="stats-preview" id="statsPreview" style="display: none;">
+                    <h3>📊 ผลลัพธ์เบื้องต้น</h3>
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <div class="stat-value" id="previewMax">-</div>
+                            <div class="stat-label">ค่าสูงสุด</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="previewMin">-</div>
+                            <div class="stat-label">ค่าต่ำสุด</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="previewAvg">-</div>
+                            <div class="stat-label">ค่าเฉลี่ย</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 3: Graph -->
+            <div class="page" id="page-graph">
+                <div class="page-header">
+                    <h2>📈 กราฟแสดงผล</h2>
+                    <p class="page-subtitle">ผลการวัดแบบละเอียด</p>
+                </div>
+
+                <div class="card chart-card">
+                    <div class="chart-container-full">
+                        <canvas id="measurementChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📊 สถิติโดยละเอียด</h3>
+                    <div class="stats-grid" id="statsGrid">
+                        <!-- Stats will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 4: Data Management -->
+            <div class="page" id="page-data">
+                <div class="page-header">
+                    <h2>💾 จัดการข้อมูล</h2>
+                    <p class="page-subtitle">บันทึกและส่งออกผลการวัด</p>
+                </div>
+
+                <div class="card">
+                    <div class="data-actions">
+                        <button class="btn btn-primary btn-large" onclick="exportData()">
+                            <span class="btn-icon">📥</span>
+                            ส่งออกข้อมูล Excel
+                        </button>
+                        <button class="btn btn-secondary" onclick="saveLocal()">
+                            <span class="btn-icon">💾</span>
+                            บันทึกในเครื่อง
+                        </button>
+                        <button class="btn btn-danger" onclick="clearData()">
+                            <span class="btn-icon">🗑️</span>
+                            ลบข้อมูลทั้งหมด
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📋 ประวัติการวัด</h3>
+                    <div class="history-list" id="historyList">
+                        <p class="empty-state">ยังไม่มีข้อมูล</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="navigateTo('connection')" data-page="connection">
+                <span class="nav-icon">🔌</span>
+                <span class="nav-label">เชื่อมต่อ</span>
+            </button>
+            <button class="nav-item" onclick="navigateTo('measurement')" data-page="measurement">
+                <span class="nav-icon">🔬</span>
+                <span class="nav-label">การวัด</span>
+            </button>
+            <button class="nav-item" onclick="navigateTo('graph')" data-page="graph">
+                <span class="nav-icon">📈</span>
+                <span class="nav-label">กราฟ</span>
+            </button>
+            <button class="nav-item" onclick="navigateTo('data')" data-page="data">
+                <span class="nav-icon">💾</span>
+                <span class="nav-label">ข้อมูล</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    
+    <!-- PWA Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/static/sw.js')
+                    .then(reg => console.log('✅ Service Worker registered'))
+                    .catch(err => console.log('❌ Service Worker failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>

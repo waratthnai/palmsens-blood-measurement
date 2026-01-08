@@ -1,0 +1,41 @@
+{
+  "name": "PalmSens Blood Monitor",
+  "short_name": "PalmSens",
+  "description": "แอพวัดค่าในเลือดด้วย PalmSens",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a1a",
+  "theme_color": "#4CAF50",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/static/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/static/screenshots/screenshot1.png",
+      "sizes": "540x720",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["medical", "health", "productivity"],
+  "shortcuts": [
+    {
+      "name": "เริ่มการวัด",
+      "short_name": "วัดค่า",
+      "description": "เริ่มต้นการวัดค่าในเลือด",
+      "url": "/?action=measure",
+      "icons": [{ "src": "/static/icons/measure-96.png", "sizes": "96x96" }]
+    }
+  ]
+}

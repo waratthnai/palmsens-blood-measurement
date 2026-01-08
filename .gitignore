@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment variables
+.env
+
+# Data และ Logs
+data/*.csv
+data/*.xlsx
+logs/
+
+# PalmSens SDK (จะโหลดแยก)
+PalmSens_SDK/
+
+# OS
+.DS_Store
+Thumbs.db

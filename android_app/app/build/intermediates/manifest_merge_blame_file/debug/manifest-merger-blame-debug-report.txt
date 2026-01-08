@@ -1,0 +1,98 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.palmsens.bloodmeasurement"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="34" />
+10
+11    <!-- Permissions -->
+12    <uses-permission android:name="android.permission.INTERNET" />
+12-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:5:5-67
+12-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:5:22-64
+13    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+13-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:6:5-79
+13-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:6:22-76
+14    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+14-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:7:5-76
+14-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:7:22-73
+15
+16    <permission
+16-->[androidx.core:core:1.9.0] C:\Users\warat\.gradle\caches\9.0-milestone-1\transforms\4428070d35b5908e2590b1f7977b0c86\transformed\core-1.9.0\AndroidManifest.xml:22:5-24:47
+17        android:name="com.palmsens.bloodmeasurement.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+17-->[androidx.core:core:1.9.0] C:\Users\warat\.gradle\caches\9.0-milestone-1\transforms\4428070d35b5908e2590b1f7977b0c86\transformed\core-1.9.0\AndroidManifest.xml:23:9-81
+18        android:protectionLevel="signature" />
+18-->[androidx.core:core:1.9.0] C:\Users\warat\.gradle\caches\9.0-milestone-1\transforms\4428070d35b5908e2590b1f7977b0c86\transformed\core-1.9.0\AndroidManifest.xml:24:9-44
+19
+20    <uses-permission android:name="com.palmsens.bloodmeasurement.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+20-->[androidx.core:core:1.9.0] C:\Users\warat\.gradle\caches\9.0-milestone-1\transforms\4428070d35b5908e2590b1f7977b0c86\transformed\core-1.9.0\AndroidManifest.xml:26:5-97
+20-->[androidx.core:core:1.9.0] C:\Users\warat\.gradle\caches\9.0-milestone-1\transforms\4428070d35b5908e2590b1f7977b0c86\transformed\core-1.9.0\AndroidManifest.xml:26:22-94
+21
+22    <application
+22-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:9:5-28:19
+23        android:allowBackup="true"
+23-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:10:9-35
+24        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+24-->[androidx.core:core:1.9.0] C:\Users\warat\.gradle\caches\9.0-milestone-1\transforms\4428070d35b5908e2590b1f7977b0c86\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
+25        android:debuggable="true"
+26        android:extractNativeLibs="false"
+27        android:icon="@mipmap/ic_launcher"
+27-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:11:9-43
+28        android:label="PalmSens Blood Measurement"
+28-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:12:9-51
+29        android:roundIcon="@mipmap/ic_launcher_round"
+29-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:13:9-54
+30        android:supportsRtl="true"
+30-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:14:9-35
+31        android:theme="@style/AppTheme"
+31-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:15:9-40
+32        android:usesCleartextTraffic="true" >
+32-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:16:9-44
+33        <activity
+33-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:18:9-27:20
+34            android:name="com.palmsens.bloodmeasurement.MainActivity"
+34-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:19:13-41
+35            android:configChanges="orientation|screenSize|keyboardHidden"
+35-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:20:13-74
+36            android:exported="true"
+36-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:22:13-36
+37            android:screenOrientation="portrait" >
+37-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:21:13-49
+38            <intent-filter>
+38-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:23:13-26:29
+39                <action android:name="android.intent.action.MAIN" />
+39-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:24:17-69
+39-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:24:25-66
+40
+41                <category android:name="android.intent.category.LAUNCHER" />
+41-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:25:17-77
+41-->C:\Users\warat\Documents\project_t_oak\android_app\app\src\main\AndroidManifest.xml:25:27-74
+42            </intent-filter>
+43        </activity>
+44
+45        <provider
+45-->[androidx.emoji2:emoji2:1.2.0] C:\Users\warat\.gradle\caches\9.0-milestone-1\transforms\42a0b624719de7f264fd270db839c6e4\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+46            android:name="androidx.startup.InitializationProvider"
+46-->[androidx.emoji2:emoji2:1.2.0] C:\Users\warat\.gradle\caches\9.0-milestone-1\transforms\42a0b624719de7f264fd270db839c6e4\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:25:13-67
+47            android:authorities="com.palmsens.bloodmeasurement.androidx-startup"
+47-->[androidx.emoji2:emoji2:1.2.0] C:\Users\warat\.gradle\caches\9.0-milestone-1\transforms\42a0b624719de7f264fd270db839c6e4\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:26:13-68
+48            android:exported="false" >
+48-->[androidx.emoji2:emoji2:1.2.0] C:\Users\warat\.gradle\caches\9.0-milestone-1\transforms\42a0b624719de7f264fd270db839c6e4\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:27:13-37
+49            <meta-data
+49-->[androidx.emoji2:emoji2:1.2.0] C:\Users\warat\.gradle\caches\9.0-milestone-1\transforms\42a0b624719de7f264fd270db839c6e4\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+50                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+50-->[androidx.emoji2:emoji2:1.2.0] C:\Users\warat\.gradle\caches\9.0-milestone-1\transforms\42a0b624719de7f264fd270db839c6e4\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:30:17-75
+51                android:value="androidx.startup" />
+51-->[androidx.emoji2:emoji2:1.2.0] C:\Users\warat\.gradle\caches\9.0-milestone-1\transforms\42a0b624719de7f264fd270db839c6e4\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:31:17-49
+52            <meta-data
+52-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\warat\.gradle\caches\9.0-milestone-1\transforms\2e6c2777d222b10edc4a57fc219227af\transformed\jetified-lifecycle-process-2.4.1\AndroidManifest.xml:31:13-33:52
+53                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+53-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\warat\.gradle\caches\9.0-milestone-1\transforms\2e6c2777d222b10edc4a57fc219227af\transformed\jetified-lifecycle-process-2.4.1\AndroidManifest.xml:32:17-78
+54                android:value="androidx.startup" />
+54-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\warat\.gradle\caches\9.0-milestone-1\transforms\2e6c2777d222b10edc4a57fc219227af\transformed\jetified-lifecycle-process-2.4.1\AndroidManifest.xml:33:17-49
+55        </provider>
+56    </application>
+57
+58</manifest>
